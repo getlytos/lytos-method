@@ -1,12 +1,12 @@
-# Mémoire — Historique des sprints
+# Memory — Sprint History
 
-*Charger ce fichier au démarrage d'un sprint, en rétrospective ou en planification.*
+*Load this file at sprint start, retrospective, or planning.*
 
 ---
 
 <!-- Example to adapt or remove:
 
-| Sprint | Objectif | Résultat | Apprentissage clé |
-|--------|----------|----------|-------------------|
+| Sprint | Objective | Result | Key learning |
+|--------|-----------|--------|--------------|
 
 -->

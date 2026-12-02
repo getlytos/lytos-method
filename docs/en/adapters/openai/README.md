@@ -1,41 +1,41 @@
 # Adapter — OpenAI API / Assistants
 
-*Comment utiliser Lytos avec l'API OpenAI ou les Assistants GPT. Ce guide explique comment mapper les concepts de Lytos vers les mécanismes d'OpenAI.*
+*How to use Lytos with the OpenAI API or GPT Assistants. This guide explains how to map Lytos concepts onto OpenAI mechanisms.*
 
 ---
 
-## Prérequis
+## Prerequisites
 
-- Un compte OpenAI avec accès à l'API ou aux Assistants
-- Un projet avec Lytos initialisé dans `.lytos/`
+- An OpenAI account with access to the API or to Assistants
+- A project with Lytos initialized in `.lytos/`
 
 ---
 
-## Mapping des concepts
+## Concept mapping
 
 | Lytos | OpenAI Assistants | OpenAI API (chat) |
 |----------|-------------------|-------------------|
-| Manifest | Instructions système (partie fixe) | Message système |
-| Memory | File search / knowledge base | Injecté dans le contexte |
-| Skills | Instructions système (partie variable) | Message système dynamique |
-| Rules | Instructions système (contraintes) | Message système |
-| Issue | Message utilisateur structuré | Message utilisateur |
-| Agent | Un Assistant ou un thread | Un appel API |
+| Manifest | System instructions (fixed part) | System message |
+| Memory | File search / knowledge base | Injected into the context |
+| Skills | System instructions (variable part) | Dynamic system message |
+| Rules | System instructions (constraints) | System message |
+| Issue | Structured user message | User message |
+| Agent | An Assistant or a thread | An API call |
 
 ---
 
-## Avec les Assistants OpenAI
+## With OpenAI Assistants
 
-### 1. Créer l'Assistant de base
+### 1. Create the base Assistant
 
-L'Assistant reçoit en instructions système le contenu du manifest et des rules :
+The Assistant receives the content of the manifest and the rules as system instructions:
 
 ```python
 import openai
 
 client = openai.OpenAI()
 
-# Lire les fichiers de Lytos
+# Read the Lytos files
 with open('.lytos/manifest.md') as f:
     manifest = f.read()
 with open('.lytos/rules/default-rules.md') as f:
@@ -46,30 +46,30 @@ with open('.lytos/memory/MEMORY.md') as f:
 assistant = client.beta.assistants.create(
     name="Lytos Agent",
     instructions=f"""
-Tu es un agent qui travaille selon la méthode Lytos.
+You are an agent that works according to the Lytos method.
 
-# Manifest du projet
+# Project manifest
 {manifest}
 
-# Rules à respecter
+# Rules to follow
 {rules}
 
-# Memory du projet
+# Project memory
 {memory}
 
-# Comment travailler
-1. Lis l'issue qui t'est assignée
-2. Applique le skill correspondant
-3. Respecte les rules à chaque instant
-4. Signale tout apprentissage pour la memory
+# How to work
+1. Read the issue assigned to you
+2. Apply the matching skill
+3. Follow the rules at all times
+4. Report anything learned for the memory
 """,
     model="gpt-4o"
 )
 ```
 
-### 2. Charger un skill dynamiquement
+### 2. Load a skill dynamically
 
-Quand une tâche est assignée, le skill est injecté dans le thread :
+When a task is assigned, the skill is injected into the thread:
 
 ```python
 with open('.lytos/skills/code-review.md') as f:
@@ -80,46 +80,46 @@ with open('.lytos/issue-board/ISS-0012.md') as f:
 
 thread = client.beta.threads.create()
 
-# Injecter le skill et l'issue
+# Inject the skill and the issue
 client.beta.threads.messages.create(
     thread_id=thread.id,
     role="user",
     content=f"""
-# Skill à appliquer
+# Skill to apply
 {skill}
 
-# Issue à traiter
+# Issue to handle
 {issue}
 
-Applique ce skill sur cette issue.
+Apply this skill to this issue.
 """
 )
 ```
 
-### 3. Utiliser File Search pour la memory
+### 3. Use File Search for the memory
 
-Pour les projets avec une memory volumineuse, utiliser le File Search des Assistants :
+For projects with a large memory, use the Assistants File Search:
 
 ```python
-# Upload de la memory comme fichier searchable
+# Upload the memory as a searchable file
 file = client.files.create(
     file=open('.lytos/memory/MEMORY.md', 'rb'),
     purpose='assistants'
 )
 
-# Attacher au vector store de l'assistant
-# L'assistant peut maintenant chercher dans la memory
+# Attach it to the assistant's vector store
+# The assistant can now search the memory
 ```
 
 ---
 
-## Avec l'API Chat (sans Assistants)
+## With the Chat API (without Assistants)
 
-### Structure du message système
+### System message structure
 
 ```python
-def construire_contexte_lytos(skill_name, issue_id):
-    """Construit le contexte Lytos pour un appel API."""
+def build_lytos_context(skill_name, issue_id):
+    """Build the Lytos context for an API call."""
 
     with open('.lytos/manifest.md') as f:
         manifest = f.read()
@@ -133,8 +133,8 @@ def construire_contexte_lytos(skill_name, issue_id):
         issue = f.read()
 
     return f"""
-Tu es un agent qui travaille selon la méthode Lytos.
-Tu n'as pas de persona, pas de rôle fixe. Tu appliques une procédure.
+You are an agent that works according to the Lytos method.
+You have no persona and no fixed role. You apply a procedure.
 
 # Manifest
 {manifest}
@@ -145,25 +145,25 @@ Tu n'as pas de persona, pas de rôle fixe. Tu appliques une procédure.
 # Rules
 {rules}
 
-# Skill à appliquer
+# Skill to apply
 {skill}
 
-# Issue en cours
+# Current issue
 {issue}
 """
 
 
-# Appel API
+# API call
 response = client.chat.completions.create(
     model="gpt-4o",
     messages=[
         {
             "role": "system",
-            "content": construire_contexte_lytos("code-review", "ISS-0012")
+            "content": build_lytos_context("code-review", "ISS-0012")
         },
         {
             "role": "user",
-            "content": "Effectue la tâche décrite dans l'issue en suivant le skill chargé."
+            "content": "Carry out the task described in the issue, following the loaded skill."
         }
     ]
 )
@@ -171,63 +171,63 @@ response = client.chat.completions.create(
 
 ---
 
-## Orchestration multi-agents
+## Multi-agent orchestration
 
-Pour paralléliser des tâches (comme décrit dans `docs/en/agents/orchestrator.md`), lancer plusieurs appels API en parallèle :
+To parallelize tasks (as described in `docs/en/agents/orchestrator.md`), run several API calls in parallel:
 
 ```python
 import asyncio
 
-async def executer_tache(skill_name, issue_id):
-    """Exécute une tâche de Lytos via l'API OpenAI."""
-    contexte = construire_contexte_lytos(skill_name, issue_id)
+async def run_task(skill_name, issue_id):
+    """Run a Lytos task through the OpenAI API."""
+    context = build_lytos_context(skill_name, issue_id)
 
     response = await client.chat.completions.create(
         model="gpt-4o",
         messages=[
-            {"role": "system", "content": contexte},
-            {"role": "user", "content": "Effectue la tâche."}
+            {"role": "system", "content": context},
+            {"role": "user", "content": "Carry out the task."}
         ]
     )
     return response.choices[0].message.content
 
 
-async def executer_vague(taches):
-    """Exécute une vague de tâches en parallèle."""
+async def run_wave(tasks):
+    """Run a wave of tasks in parallel."""
     return await asyncio.gather(*[
-        executer_tache(t['skill'], t['issue_id'])
-        for t in taches
+        run_task(t['skill'], t['issue_id'])
+        for t in tasks
     ])
 
 
-# Exemple : exécuter la vague 3 du sprint
-vague_3 = [
+# Example: run wave 3 of the sprint
+wave_3 = [
     {"skill": "testing", "issue_id": "ISS-0003"},
     {"skill": "code-structure", "issue_id": "ISS-0004"},
 ]
 
-resultats = asyncio.run(executer_vague(vague_3))
+results = asyncio.run(run_wave(wave_3))
 ```
 
 ---
 
-## Mise à jour de la memory
+## Updating the memory
 
-Après chaque tâche, demander à l'agent s'il y a des apprentissages :
+After each task, ask the agent whether there is anything to learn:
 
 ```python
 response = client.chat.completions.create(
     model="gpt-4o",
     messages=[
-        {"role": "system", "content": contexte},
+        {"role": "system", "content": context},
         {"role": "user", "content": """
-La tâche est terminée. Y a-t-il des apprentissages à ajouter 
-à la memory du projet ? Si oui, formule-les au format :
+The task is done. Is there anything to add 
+to the project memory? If so, write it in this format:
 
-### [Date] — [Titre court]
-**Contexte** : ...
-**Décision** : ...
-**Conséquence** : ...
+### [Date] — [Short title]
+**Context**: ...
+**Decision**: ...
+**Consequence**: ...
 """}
     ]
 )
@@ -235,13 +235,13 @@ La tâche est terminée. Y a-t-il des apprentissages à ajouter
 
 ---
 
-## Bonnes pratiques OpenAI
+## OpenAI best practices
 
-- **Ne pas mettre tout dans le system prompt** — le manifest et les rules suffisent. Le skill et l'issue viennent en message utilisateur
-- **Utiliser GPT-4o** pour les tâches complexes (code review, architecture). GPT-4o mini suffit pour les tâches simples (documentation, formatage)
-- **File Search pour les gros projets** — quand la memory dépasse la fenêtre de contexte
-- **Pas de persona dans les instructions** — "Tu es un agent qui applique une procédure", pas "Tu es un expert senior"
+- **Do not put everything in the system prompt** — the manifest and the rules are enough. The skill and the issue come as a user message
+- **Use GPT-4o** for complex tasks (code review, architecture). GPT-4o mini is enough for simple tasks (documentation, formatting)
+- **File Search for large projects** — when the memory exceeds the context window
+- **No persona in the instructions** — "You are an agent that applies a procedure", not "You are a senior expert"
 
 ---
 
-*Cet adapter fait le pont entre l'API OpenAI et Lytos. La méthode reste la même — seul le mécanisme d'appel change.*
+*This adapter bridges the OpenAI API and Lytos. The method stays the same — only the calling mechanism changes.*

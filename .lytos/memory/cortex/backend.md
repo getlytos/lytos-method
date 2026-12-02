@@ -1,17 +1,17 @@
-# Mémoire — Backend
+# Memory — Backend
 
-*Charger ce fichier pour toute tâche backend : API, base de données, services.*
+*Load this file for any backend task: API, database, services.*
 
 ---
 
 <!-- Example to adapt or remove:
 
-### Fichiers clés
+### Key files
 
-| Fichier | Rôle |
-|---------|------|
-| `src/main.py` | Point d'entrée de l'application |
-| `src/models/` | Modèles de données |
-| `src/routes/` | Endpoints API |
+| File | Role |
+|------|------|
+| `src/main.py` | Application entry point |
+| `src/models/` | Data models |
+| `src/routes/` | API endpoints |
 
 -->

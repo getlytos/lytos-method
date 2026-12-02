@@ -1,27 +1,27 @@
 ---
 name: Feature Request
-about: Proposer une amélioration ou une nouvelle fonctionnalité pour Lytos
+about: Propose an improvement or a new feature for Lytos
 title: "[feat] "
 labels: enhancement
 assignees: ''
 ---
 
-## Contexte
+## Context
 
-*Quel problème cette feature résout-elle ? Pourquoi est-elle nécessaire ?*
+*What problem does this feature solve? Why is it needed?*
 
-## Proposition
+## Proposal
 
-*Décrivez concrètement ce que vous proposez. Soyez spécifique.*
+*Describe concretely what you are proposing. Be specific.*
 
-## Bénéfice attendu
+## Expected benefit
 
-*En quoi cette feature améliore Lytos pour ses utilisateurs ?*
+*How does this feature improve Lytos for its users?*
 
-## Alternatives considérées
+## Alternatives considered
 
-*Y a-t-il d'autres façons de résoudre ce problème ? Pourquoi cette approche est-elle préférable ?*
+*Are there other ways to solve this problem? Why is this approach preferable?*
 
-## Informations complémentaires
+## Additional information
 
-*Liens, références, exemples concrets, captures d'écran...*
+*Links, references, concrete examples, screenshots...*

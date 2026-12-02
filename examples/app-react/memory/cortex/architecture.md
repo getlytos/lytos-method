@@ -1,21 +1,21 @@
-# Memory — Architecture & Décisions techniques
+# Memory — Architecture & Technical Decisions
 
 ---
 
-### 2026-03-20 — Next.js App Router plutôt que Pages Router
+### 2026-03-20 — Next.js App Router rather than Pages Router
 
-**Contexte** : Le Pages Router est plus documenté, mais l'App Router est le futur de Next.js.
-**Décision** : App Router avec Server Components par défaut.
-**Conséquence** : Les composants qui ont besoin d'état ou d'événements doivent être marqués `'use client'`. Plus de discipline mais meilleure performance.
+**Context**: The Pages Router is better documented, but the App Router is the future of Next.js.
+**Decision**: App Router with Server Components by default.
+**Consequence**: Components that need state or events must be marked `'use client'`. More discipline but better performance.
 
-### 2026-03-20 — Zustand plutôt que Redux ou Context
+### 2026-03-20 — Zustand rather than Redux or Context
 
-**Contexte** : Redux est trop verbeux pour ce projet. Context re-rend trop.
-**Décision** : Zustand pour le state management global.
-**Conséquence** : Stores simples, pas de boilerplate. Chaque store est un hook. Les Server Components ne peuvent pas accéder aux stores — le state est passé en props ou via des Client Components wrapper.
+**Context**: Redux is too verbose for this project. Context re-renders too much.
+**Decision**: Zustand for global state management.
+**Consequence**: Simple stores, no boilerplate. Each store is a hook. Server Components cannot access the stores — state is passed as props or through wrapper Client Components.
 
-### 2026-03-21 — Tailwind plutôt que CSS Modules
+### 2026-03-21 — Tailwind rather than CSS Modules
 
-**Contexte** : L'équipe est à l'aise avec Tailwind. Cohérent avec l'écosystème Next.js/Vercel.
-**Décision** : Tailwind CSS pour tout le styling.
-**Conséquence** : Pas de fichiers CSS séparés. Les variantes sont gérées via `clsx` + `tailwind-merge`.
+**Context**: The team is comfortable with Tailwind. Consistent with the Next.js/Vercel ecosystem.
+**Decision**: Tailwind CSS for all styling.
+**Consequence**: No separate CSS files. Variants are handled via `clsx` + `tailwind-merge`.

@@ -2,14 +2,14 @@
 #
 # Lytos — Installation
 #
-# Usage :
+# Usage:
 #   curl -fsSL https://raw.githubusercontent.com/getlytos/lytos-method/main/install.sh | bash
 #
-#   ou avec options :
-#   curl -fsSL https://raw.githubusercontent.com/getlytos/lytos-method/main/install.sh | bash -s -- --name "Mon Projet" --tool claude
+#   or with options:
+#   curl -fsSL https://raw.githubusercontent.com/getlytos/lytos-method/main/install.sh | bash -s -- --name "My Project" --tool claude
 #
-# Ce script crée la structure .lytos/ dans le dossier courant avec le minimum
-# opérationnel : manifest, memory, rules, skills, issue-board, scripts.
+# This script creates the .lytos/ structure in the current folder with the
+# operational minimum: manifest, memory, rules, skills, issue-board, scripts.
 #
 set -euo pipefail
 
@@ -19,14 +19,14 @@ REPO_RAW="https://raw.githubusercontent.com/getlytos/lytos-method/main"
 PROJECT_NAME=""
 TOOL=""
 
-# --- Couleurs ---
+# --- Colors ---
 RED='\033[0;31m'
 GREEN='\033[0;32m'
 BLUE='\033[0;34m'
 BOLD='\033[1m'
 NC='\033[0m'
 
-# --- Fonctions ---
+# --- Functions ---
 info()  { echo -e "${BLUE}→${NC} $1"; }
 ok()    { echo -e "${GREEN}✓${NC} $1"; }
 err()   { echo -e "${RED}✗${NC} $1"; exit 1; }
@@ -40,7 +40,7 @@ download() {
     elif command -v wget &> /dev/null; then
         wget -q "$url" -O "$dest" 2>/dev/null
     else
-        err "curl ou wget requis pour l'installation"
+        err "curl or wget is required for the installation"
     fi
 }
 
@@ -51,13 +51,13 @@ while [[ $# -gt 0 ]]; do
         --tool)  TOOL="$2"; shift 2 ;;
         --dir)   LYTOS_DIR="$2"; shift 2 ;;
         --help|-h)
-            echo "Usage : install.sh [--name \"Nom du projet\"] [--tool claude|cursor|openai] [--dir .lytos]"
+            echo "Usage: install.sh [--name \"Project name\"] [--tool claude|cursor|openai] [--dir .lytos]"
             exit 0 ;;
         *)       shift ;;
     esac
 done
 
-# --- Mode interactif si pas d'arguments ---
+# --- Interactive mode if no arguments ---
 if [ -t 0 ] && [ -z "$PROJECT_NAME" ]; then
     echo ""
     echo -e "${BOLD}Lytos${NC} — Installation"
@@ -67,7 +67,7 @@ if [ -t 0 ] && [ -z "$PROJECT_NAME" ]; then
     echo "Which AI tool do you use?"
     echo "  1) Claude Code"
     echo "  2) Cursor"
-    echo "  3) OpenAI / Autre"
+    echo "  3) OpenAI / Other"
     echo ""
     read -p "Choice (1/2/3): " tool_choice
     case $tool_choice in
@@ -80,7 +80,7 @@ fi
 
 PROJECT_NAME="${PROJECT_NAME:-My Project}"
 
-# --- Vérifications ---
+# --- Checks ---
 if [ -d "$LYTOS_DIR" ]; then
     err "Directory $LYTOS_DIR already exists. Remove it first or use --dir."
 fi
@@ -88,19 +88,19 @@ fi
 echo ""
 info "Installing Lytos in $LYTOS_DIR/"
 
-# --- Créer la structure ---
+# --- Create the structure ---
 info "Creating directory structure..."
 
 mkdir -p "$LYTOS_DIR"/{memory/cortex,rules,skills,issue-board/{0-icebox,1-backlog,2-sprint,3-in-progress,4-review,5-done,templates},scripts}
 
-# .gitkeep pour les dossiers vides
+# .gitkeep for empty folders
 for dir in 0-icebox 1-backlog 2-sprint 3-in-progress 4-review 5-done; do
     touch "$LYTOS_DIR/issue-board/$dir/.gitkeep"
 done
 
 ok "Structure created"
 
-# --- Télécharger les fichiers essentiels ---
+# --- Download the essential files ---
 info "Downloading skills..."
 for skill in session-start code-review testing documentation git-workflow code-structure deployment; do
     download "$REPO_RAW/skills/$skill.md" "$LYTOS_DIR/skills/$skill.md"
@@ -423,72 +423,72 @@ _No issues._
 BOARD
 ok "Board created"
 
-# --- Créer le fichier de connexion IA ---
+# --- Create the AI connection file ---
 if [ "$TOOL" = "claude" ]; then
     info "Creating CLAUDE.md..."
     cat > "CLAUDE.md" << CLAUDE
 # CLAUDE.md
 
-Ce projet utilise **Lytos** — une méthode de travail humain-IA.
+This project uses **Lytos** — a human-AI working method.
 
-## Première session (setup)
+## First session (setup)
 
-Si le manifest est vide ou incomplet, lis d'abord :
-- .lytos/LYTOS.md — comprendre la méthode et comment aider à remplir les fichiers
+If the manifest is empty or incomplete, read first:
+- .lytos/LYTOS.md — understand the method and how to help fill the files
 
-## À chaque session
+## Every session
 
-Lis ces fichiers dans l'ordre :
-1. .lytos/manifest.md — la constitution du projet (identité, stack, principes, modèles IA)
-2. .lytos/memory/MEMORY.md — le sommaire de la mémoire (puis charge les sections cortex/ pertinentes)
-3. .lytos/rules/default-rules.md — les critères de qualité
+Read these files in order:
+1. .lytos/manifest.md — the project constitution (identity, stack, principles, AI models)
+2. .lytos/memory/MEMORY.md — the memory summary (then load the relevant cortex/ sections)
+3. .lytos/rules/default-rules.md — quality criteria
 
-## Pour travailler sur une tâche
+## To work on a task
 
-4. .lytos/issue-board/BOARD.md — l'état du board
-5. .lytos/skills/session-start.md — la procédure complète de démarrage et de fin de tâche
+4. .lytos/issue-board/BOARD.md — board state
+5. .lytos/skills/session-start.md — full start and end-of-task procedure
 
-## Règles
+## Rules
 
-- Le frontmatter YAML des issues est la source de vérité
-- Ne pas interpréter silencieusement — demander si une instruction est ambiguë
-- En fin de tâche : mettre à jour le frontmatter, déplacer le fichier, mettre à jour le BOARD.md
-- Consulter le champ \`complexity\` de l'issue + la table du manifest pour savoir quel modèle utiliser
+- The YAML frontmatter of issues is the source of truth
+- Don't interpret silently — ask if an instruction is ambiguous
+- At end of task: update the frontmatter, move the file, update BOARD.md
+- Check the issue's \`complexity\` field + the manifest table to know which model to use
 
-Documentation : https://github.com/getlytos/lytos-method
+Documentation: https://github.com/getlytos/lytos-method
 CLAUDE
     ok "CLAUDE.md created at project root"
 
 elif [ "$TOOL" = "cursor" ]; then
     info "Creating .cursorrules..."
     cat > ".cursorrules" << CURSOR
-Ce projet utilise Lytos — une méthode de travail humain-IA.
+This project uses Lytos — a human-AI working method.
 
-Première session (setup) : si le manifest est vide, lis @.lytos/LYTOS.md pour comprendre la méthode.
+First session (setup): if the manifest is empty, read @.lytos/LYTOS.md to understand the method.
 
-À chaque session, lis dans l'ordre :
-1. @.lytos/manifest.md — la constitution du projet
-2. @.lytos/memory/MEMORY.md — le sommaire de la mémoire (puis les sections cortex/ pertinentes)
-3. @.lytos/rules/default-rules.md — les critères de qualité
+Every session, read in order:
+1. @.lytos/manifest.md — the project constitution
+2. @.lytos/memory/MEMORY.md — the memory summary (then the relevant cortex/ sections)
+3. @.lytos/rules/default-rules.md — quality criteria
 
-Pour travailler sur une tâche :
-4. @.lytos/issue-board/BOARD.md — l'état du board
-5. @.lytos/skills/session-start.md — procédure de démarrage et fin de tâche
+To work on a task:
+4. @.lytos/issue-board/BOARD.md — board state
+5. @.lytos/skills/session-start.md — start and end-of-task procedure
 
-Règles :
-- Le frontmatter YAML des issues est la source de vérité
-- Ne pas interpréter silencieusement — demander si une instruction est ambiguë
-- En fin de tâche : mettre à jour le frontmatter, déplacer le fichier, mettre à jour le BOARD.md
-- Consulter le champ complexity de l'issue + la table du manifest pour le modèle à utiliser
+Rules:
+- The YAML frontmatter of issues is the source of truth
+- Don't interpret silently — ask if an instruction is ambiguous
+- At end of task: update the frontmatter, move the file, update BOARD.md
+- Check the issue's complexity field + the manifest table for which model to use
 
-Documentation : https://github.com/getlytos/lytos-method
+Documentation: https://github.com/getlytos/lytos-method
 CURSOR
     ok ".cursorrules created at project root"
 fi
 
-# --- Résumé ---
+# --- Summary ---
 echo ""
-echo -e "${BOLD}${GREEN}Lytos est installé.${NC}"
+echo -e "${BOLD}${GREEN}Lytos is installed.${NC}"
 echo ""
 echo "  Next step — open your AI tool and say:"
 echo ""
@@ -509,5 +509,5 @@ echo "  ├── rules/                <- quality criteria"
 echo "  ├── issue-board/          <- Kanban board"
 echo "  └── scripts/              <- automation tools"
 echo ""
-echo "  Documentation : https://github.com/getlytos/lytos-method"
+echo "  Documentation: https://github.com/getlytos/lytos-method"
 echo ""

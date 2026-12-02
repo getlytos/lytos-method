@@ -1,21 +1,21 @@
-# Memory — Patterns découverts
+# Memory — Discovered Patterns
 
 ---
 
 ### Repository pattern
 
-**Quoi** : Chaque entité a un repository qui encapsule les requêtes SQLAlchemy.
-**Où** : `app/repositories/`
-**Pourquoi ça marche** : Les services ne connaissent pas SQLAlchemy — on peut changer d'ORM sans toucher à la logique métier. Les tests mockent le repository, pas la base de données.
+**What**: Each entity has a repository that encapsulates the SQLAlchemy queries.
+**Where**: `app/repositories/`
+**Why it works**: Services know nothing about SQLAlchemy — you can change ORM without touching the business logic. Tests mock the repository, not the database.
 
-### Schémas Pydantic séparés (Create / Update / Response)
+### Separate Pydantic schemas (Create / Update / Response)
 
-**Quoi** : Trois schémas par entité — `BookCreate`, `BookUpdate`, `BookResponse`.
-**Où** : `app/schemas/`
-**Pourquoi ça marche** : Chaque schéma valide exactement ce qui est attendu. `BookCreate` exige les champs obligatoires, `BookUpdate` rend tout optionnel, `BookResponse` inclut l'id et les timestamps.
+**What**: Three schemas per entity — `BookCreate`, `BookUpdate`, `BookResponse`.
+**Where**: `app/schemas/`
+**Why it works**: Each schema validates exactly what is expected. `BookCreate` requires the mandatory fields, `BookUpdate` makes everything optional, `BookResponse` includes the id and the timestamps.
 
-### Dépendance FastAPI pour la session DB
+### FastAPI dependency for the DB session
 
-**Quoi** : La session DB est injectée via `Depends(get_db)` dans chaque route.
-**Où** : `app/dependencies.py`
-**Pourquoi ça marche** : Chaque requête a sa propre session, automatiquement fermée. Pas de session globale partagée.
+**What**: The DB session is injected via `Depends(get_db)` in each route.
+**Where**: `app/dependencies.py`
+**Why it works**: Each request has its own session, closed automatically. No shared global session.

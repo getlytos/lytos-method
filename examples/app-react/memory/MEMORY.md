@@ -1,28 +1,28 @@
 # Memory — TaskFlow
 
-*Ce fichier est le sommaire de la mémoire du projet. Charger uniquement les sections pertinentes pour la tâche en cours.*
+*This file is the project memory's table of contents. Load only the sections relevant to the current task.*
 
-> **Dernière mise à jour** : 2026-04-08
-> **Nombre d'entrées** : 5
+> **Last updated**: 2026-04-08
+> **Number of entries**: 5
 
 ---
 
-## Index des sections
+## Section index
 
-| Fichier | Contenu | Charger quand... |
-|---------|---------|------------------|
-| [architecture.md](./cortex/architecture.md) | App Router, Zustand, structure des composants | Toute tâche structurante |
-| [frontend.md](./cortex/frontend.md) | Composants, hooks, patterns React | Tâche UI / composant / style |
-| [patterns.md](./cortex/patterns.md) | Compound components, optimistic updates | Code review, nouveau code |
+| File | Content | Load when... |
+|------|---------|--------------|
+| [architecture.md](./cortex/architecture.md) | App Router, Zustand, component structure | Any structural task |
+| [frontend.md](./cortex/frontend.md) | Components, hooks, React patterns | UI / component / style task |
+| [patterns.md](./cortex/patterns.md) | Compound components, optimistic updates | Code review, new code |
 | [bugs.md](./cortex/bugs.md) | Hydration mismatch, drag & drop | Debug, fix |
-| [sprints.md](./cortex/sprints.md) | Sprint #01 en cours | Planification |
+| [sprints.md](./cortex/sprints.md) | Sprint #01 in progress | Planning |
 
 ---
 
-## Résumé vivant
+## Living summary
 
-App de gestion de tâches en cours de développement (Sprint #01). Architecture Next.js 14 App Router avec Zustand pour le state. Le board Kanban avec drag & drop est fonctionnel. Les filtres et la collaboration temps réel sont en cours.
+Task management app under development (Sprint #01). Next.js 14 App Router architecture with Zustand for state. The Kanban board with drag & drop works. Filters and real-time collaboration are in progress.
 
 ---
 
-*Le dossier est la structure. Le fichier est le contenu. Ce sommaire est la carte.*
+*The folder is the structure. The file is the content. This table of contents is the map.*

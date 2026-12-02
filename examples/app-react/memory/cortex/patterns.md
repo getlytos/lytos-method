@@ -1,21 +1,21 @@
-# Memory — Patterns découverts
+# Memory — Discovered Patterns
 
 ---
 
-### Compound Components pour les formulaires
+### Compound Components for forms
 
-**Quoi** : Les formulaires complexes sont construits avec des sous-composants composables (`Form.Field`, `Form.Label`, `Form.Error`).
-**Où** : `src/components/form/`
-**Pourquoi ça marche** : Chaque sous-composant est simple et testable. La composition permet de varier la mise en page sans réécrire la logique.
+**What**: Complex forms are built with composable sub-components (`Form.Field`, `Form.Label`, `Form.Error`).
+**Where**: `src/components/form/`
+**Why it works**: Each sub-component is simple and testable. Composition lets you vary the layout without rewriting the logic.
 
 ### Optimistic updates via Zustand
 
-**Quoi** : L'UI met à jour le store immédiatement, puis envoie la requête au serveur. Si la requête échoue, on rollback.
-**Où** : `src/stores/board-store.ts` — actions `moveCard`, `updateCard`
-**Pourquoi ça marche** : L'utilisateur ne voit jamais de "loading" sur le drag & drop. L'expérience est fluide.
+**What**: The UI updates the store immediately, then sends the request to the server. If the request fails, we roll back.
+**Where**: `src/stores/board-store.ts` — `moveCard`, `updateCard` actions
+**Why it works**: The user never sees a "loading" state on drag & drop. The experience is smooth.
 
 ### Server Component → Client Component boundary
 
-**Quoi** : Les pages sont des Server Components qui fetchent les données. Les composants interactifs sont des Client Components qui reçoivent les données en props.
-**Où** : `src/app/board/[id]/page.tsx` → `<Board data={boardData} />`
-**Pourquoi ça marche** : Le fetch est côté serveur (rapide, pas de waterfall), l'interactivité est côté client.
+**What**: Pages are Server Components that fetch the data. Interactive components are Client Components that receive the data as props.
+**Where**: `src/app/board/[id]/page.tsx` → `<Board data={boardData} />`
+**Why it works**: Fetching happens on the server (fast, no waterfall), interactivity happens on the client.

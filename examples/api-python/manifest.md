@@ -1,103 +1,103 @@
 # Manifest — BookShelf API
 
-*Ce manifest est la constitution du projet BookShelf API. Il est lu par les agents au démarrage de chaque session de travail.*
+*This manifest is the constitution of the BookShelf API project. It is read by agents at the start of each work session.*
 
 ---
 
-## Identité
+## Identity
 
-| Champ | Valeur |
-|-------|--------|
-| Nom | BookShelf API |
-| Description | API REST de gestion de bibliothèque personnelle |
-| Responsable | Marie Dupont |
-| Repo | github.com/exemple/bookshelf-api |
-
----
-
-## Pourquoi ce projet existe
-
-Les applications de suivi de lecture existantes sont soit trop complexes (Goodreads), soit trop simplistes (une feuille Excel). BookShelf API est le backend d'une application qui permet de gérer sa bibliothèque personnelle de façon simple, avec une API propre que n'importe quel frontend peut consommer.
+| Field | Value |
+|-------|-------|
+| Name | BookShelf API |
+| Description | REST API for managing a personal library |
+| Owner | Marie Dupont |
+| Repo | github.com/example/bookshelf-api |
 
 ---
 
-## Ce que ce projet est
+## Why this project exists
 
-- Une API REST qui gère des livres, des collections et des notes de lecture
-- Un backend consommable par n'importe quel client (web, mobile, CLI)
-- Un projet conçu pour être hébergé facilement (Docker, Railway, Fly.io)
-
-## Ce que ce projet n'est pas
-
-- Pas un réseau social de lecture
-- Pas un moteur de recommandation
-- Pas un scraper de catalogues éditeurs
+Existing reading trackers are either too complex (Goodreads) or too simplistic (a spreadsheet). BookShelf API is the backend of an application that lets people manage their personal library simply, with a clean API that any frontend can consume.
 
 ---
 
-## Stack technique
+## What this project is
 
-| Composant | Technologie |
-|-----------|-------------|
-| Langage | Python 3.12 |
+- A REST API that manages books, collections and reading notes
+- A backend that any client can consume (web, mobile, CLI)
+- A project designed to be hosted easily (Docker, Railway, Fly.io)
+
+## What this project is not
+
+- Not a social network for readers
+- Not a recommendation engine
+- Not a scraper of publisher catalogs
+
+---
+
+## Tech stack
+
+| Component | Technology |
+|-----------|------------|
+| Language | Python 3.12 |
 | Framework | FastAPI |
 | ORM | SQLAlchemy 2.0 |
-| Base de données | PostgreSQL 16 |
+| Database | PostgreSQL 16 |
 | Tests | Pytest + httpx |
 | CI/CD | GitHub Actions |
-| Conteneurisation | Docker |
+| Containerization | Docker |
 
 ---
 
-## Vocabulaire du projet
+## Project vocabulary
 
-| Terme | Définition |
-|-------|------------|
-| Book | Un livre avec titre, auteur, ISBN, et métadonnées |
-| Collection | Un regroupement thématique de livres (ex: "Science-fiction", "À lire cet été") |
-| Reading | Une session de lecture : livre + dates + progression + note |
-| Shelf | L'ensemble de la bibliothèque d'un utilisateur |
-
----
-
-## Ce que ce projet n'est pas
-
-- Un réseau social — pas de fonctionnalité de partage ou de suivi d'amis
-- Un moteur de recommandation — pas d'algorithme de suggestion
-- Un outil d'import — pas de scraping de catalogues éditeurs
+| Term | Definition |
+|------|------------|
+| Book | A book with title, author, ISBN, and metadata |
+| Collection | A thematic grouping of books (e.g. "Science fiction", "To read this summer") |
+| Reading | A reading session: book + dates + progress + rating |
+| Shelf | A user's whole library |
 
 ---
 
-## Principes de développement
+## What this project is not
 
-*Quand un agent hésite entre deux approches, il consulte ces principes pour trancher.*
-
-- **API-first plutôt que UI-first** — on conçoit les endpoints avant l'interface. Le contrat API est la source de vérité.
-- **Explicite plutôt que magique** — pas de comportement implicite. Si une route crée un effet de bord, c'est documenté dans la docstring.
-- **Idempotent par défaut** — les requêtes PUT et DELETE sont idempotentes. Deux appels identiques produisent le même résultat.
-- **Fail fast** — une erreur de validation retourne immédiatement un 422 avec un message clair, plutôt que de tenter de "deviner" ce que l'utilisateur voulait dire.
+- A social network — no sharing or friend-following features
+- A recommendation engine — no suggestion algorithm
+- An import tool — no scraping of publisher catalogs
 
 ---
 
-## Modèles IA par complexité
+## Development principles
 
-| Complexité | Usage | Modèle |
-|------------|-------|--------|
-| `light` | Documentation, formatage, boilerplate | Claude Haiku |
-| `standard` | Développement courant, code review, tests | Claude Sonnet |
-| `heavy` | Architecture, requêtes SQL complexes, sécurité auth | Claude Opus |
+*When an agent hesitates between two approaches, it consults these principles to decide.*
+
+- **API-first over UI-first** — we design the endpoints before the interface. The API contract is the source of truth.
+- **Explicit over magic** — no implicit behavior. If a route has a side effect, it is documented in the docstring.
+- **Idempotent by default** — PUT and DELETE requests are idempotent. Two identical calls produce the same result.
+- **Fail fast** — a validation error immediately returns a 422 with a clear message, rather than trying to "guess" what the user meant.
 
 ---
 
-## Liens importants
+## AI models by complexity
 
-| Ressource | URL |
-|-----------|-----|
-| Repo principal | github.com/exemple/bookshelf-api |
-| Documentation API | /docs (Swagger auto-généré par FastAPI) |
+| Complexity | Usage | Model |
+|------------|-------|-------|
+| `light` | Documentation, formatting, boilerplate | Claude Haiku |
+| `standard` | Day-to-day development, code review, tests | Claude Sonnet |
+| `heavy` | Architecture, complex SQL queries, auth security | Claude Opus |
+
+---
+
+## Important links
+
+| Resource | URL |
+|----------|-----|
+| Main repo | github.com/example/bookshelf-api |
+| API documentation | /docs (Swagger auto-generated by FastAPI) |
 | Staging | staging.bookshelf.example.com |
 | Production | api.bookshelf.example.com |
 
 ---
 
-*Dernière mise à jour : 2026-04-10*
+*Last updated: 2026-04-10*

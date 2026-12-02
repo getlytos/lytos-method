@@ -1,9 +1,9 @@
-# Memory — Problèmes récurrents & Solutions
+# Memory — Recurring Problems & Solutions
 
 ---
 
-| Problème | Cause | Solution |
-|----------|-------|----------|
-| `datetime` non sérialisable en JSON | SQLAlchemy retourne des `datetime` natifs, pas des strings | Configurer Pydantic avec `model_config = ConfigDict(from_attributes=True)` et utiliser `datetime` dans les schémas |
-| N+1 queries sur les collections | `relationship()` en lazy loading par défaut | Utiliser `selectinload()` explicitement dans les requêtes qui chargent les relations |
-| Tests async qui plantent | `pytest` ne supporte pas `async def` nativement | Ajouter `pytest-asyncio` et marquer les tests avec `@pytest.mark.asyncio` |
+| Problem | Cause | Solution |
+|---------|-------|----------|
+| `datetime` not serializable to JSON | SQLAlchemy returns native `datetime` objects, not strings | Configure Pydantic with `model_config = ConfigDict(from_attributes=True)` and use `datetime` in the schemas |
+| N+1 queries on collections | `relationship()` uses lazy loading by default | Use `selectinload()` explicitly in the queries that load relationships |
+| Async tests crash | `pytest` does not support `async def` natively | Add `pytest-asyncio` and mark the tests with `@pytest.mark.asyncio` |

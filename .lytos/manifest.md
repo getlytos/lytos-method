@@ -1,85 +1,85 @@
 # Manifest — lytos-method
 
-*Ce fichier est la constitution du projet. Il est lu par les agents au démarrage de chaque session de travail.*
+*This file is the project's constitution. It is read by agents at the start of each work session.*
 
 ---
 
-## Identité
+## Identity
 
-| Champ | Valeur |
-|-------|--------|
-| Nom | lytos-method |
+| Field | Value |
+|-------|-------|
+| Name | lytos-method |
 | Description | |
-| Propriétaire | |
+| Owner | |
 | Repo | |
 
 ---
 
-## Pourquoi ce projet existe
+## Why this project exists
 
-*3-5 phrases. Le "pourquoi" de ce projet.*
+*3-5 sentences. The "why" of this project.*
 
 ---
 
-## Ce que ce projet est
+## What this project is
 
 -
 
-## Ce que ce projet n'est pas
+## What this project is not
 
 -
 
 ---
 
-## Stack technique
+## Tech stack
 
-| Composant | Technologie |
-|-----------|-------------|
-| Langage |  |
-| Framework |  |
-| Base de données |  |
-| Tests |  |
+| Component | Technology |
+|-----------|------------|
+| Language | |
+| Framework | |
+| Database | |
+| Tests | |
 
 ---
 
-## Vocabulaire du projet
+## Project vocabulary
 
-| Terme | Définition |
-|-------|------------|
+| Term | Definition |
+|------|-----------|
 | | |
 
 ---
 
-## Principes de développement
+## Development principles
 
-*Quand un agent hésite entre deux approches, il consulte ces principes pour décider. Formuler comme des arbitrages : "on préfère X plutôt que Y, parce que Z."*
+*When an agent hesitates between two approaches, it consults these principles to decide. Formulate as trade-offs: "we prefer X over Y, because Z."*
 
 -
 -
 
 ---
 
-## Modèles IA par complexité
+## AI models by complexity
 
-*Mappez vos propres modèles selon votre budget et vos outils. Mettez à jour quand de meilleurs modèles sortent.*
+*Map your own models based on your budget and tools. Update when better models come out.*
 
-| Complexité | Usage | Modèle |
-|------------|-------|--------|
-| `light` | Documentation, formatage, renommage, boilerplate | |
-| `standard` | Développement quotidien, code review, tests | |
-| `heavy` | Architecture complexe, algorithmes critiques, sécurité | |
+| Complexity | Usage | Model |
+|------------|-------|-------|
+| `light` | Documentation, formatting, renaming, boilerplate | |
+| `standard` | Day-to-day development, code review, tests | |
+| `heavy` | Complex architecture, critical algorithms, security | |
 
 ---
 
-## Liens importants
+## Important links
 
-| Ressource | URL |
-|-----------|-----|
-| Repo principal | |
+| Resource | URL |
+|----------|-----|
+| Main repo | |
 | Documentation | |
 | Staging | |
 | Production | |
 
 ---
 
-*Dernière mise à jour : 2026-04-19*
+*Last updated: 2026-04-19*

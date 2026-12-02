@@ -1,51 +1,51 @@
 # Adapters
 
-*Ce dossier contient les connecteurs entre Lytos et les outils IA. Lytos est agnostique — la méthode est la même, l'outil change. Les adapters font le pont.*
+*This folder contains the connectors between Lytos and AI tools. Lytos is agnostic — the method is the same, the tool changes. Adapters bridge the two.*
 
 ---
 
-## Pourquoi des adapters
+## Why adapters
 
-Lytos est une méthode, pas un outil. Il fonctionne avec n'importe quel LLM ou assistant IA capable de lire des fichiers markdown et de suivre des instructions structurées.
+Lytos is a method, not a tool. It works with any LLM or AI assistant that can read markdown files and follow structured instructions.
 
-Mais chaque outil a ses spécificités :
-- Claude Code a ses fichiers `CLAUDE.md` et ses sous-agents
-- Cursor a ses fichiers `.cursorrules` et son chat intégré
-- L'API OpenAI a ses instructions système et ses assistants
+But each tool has its own specifics:
+- Claude Code has its `CLAUDE.md` files and its sub-agents
+- Cursor has its `.cursorrules` files and its built-in chat
+- The OpenAI API has its system instructions and its assistants
 
-Les adapters documentent comment configurer chaque outil pour qu'il charge et respecte Lytos.
-
----
-
-## Adapters disponibles
-
-| Adapter | Outil | Statut |
-|---------|-------|--------|
-| [claude-code](./claude-code/) | Claude Code (CLI + IDE) | Disponible |
-| [cursor](./cursor/) | Cursor IDE | Disponible |
-| [openai](./openai/) | API OpenAI / Assistants | Disponible |
+Adapters document how to configure each tool so that it loads and respects Lytos.
 
 ---
 
-## Créer un nouvel adapter
+## Available adapters
 
-Pour ajouter un adapter pour un nouvel outil IA :
-
-1. Créer un dossier `docs/en/adapters/[nom-de-loutil]/`
-2. Y placer un `README.md` qui explique :
-   - Comment configurer l'outil pour charger le manifest + memory au démarrage
-   - Comment invoquer un skill explicitement
-   - Comment structurer les agents sans personas (skill-first)
-   - Un exemple de configuration complet
-3. Submit a PR following [CONTRIBUTING.md](../CONTRIBUTING.md)
-
-### Principes à respecter
-
-- L'adapter ne modifie **jamais** la méthode — il adapte l'outil à la méthode
-- La structure du dossier `.lytos/` reste identique quel que soit l'adapter
-- Les skills et rules sont les mêmes — seule la façon de les charger change
-- L'adapter doit être testable sur un projet réel
+| Adapter | Tool | Status |
+|---------|------|--------|
+| [claude-code](./claude-code/) | Claude Code (CLI + IDE) | Available |
+| [cursor](./cursor/) | Cursor IDE | Available |
+| [openai](./openai/) | OpenAI API / Assistants | Available |
 
 ---
 
-*Lytos ne dépend d'aucun vendor. Si un outil meurt demain, seul l'adapter change — la méthode, les skills, la memory, tout le reste persiste.*
+## Creating a new adapter
+
+To add an adapter for a new AI tool:
+
+1. Create a folder `docs/en/adapters/[tool-name]/`
+2. Put a `README.md` in it that explains:
+   - How to configure the tool to load the manifest + memory at startup
+   - How to invoke a skill explicitly
+   - How to structure agents without personas (skill-first)
+   - A complete configuration example
+3. Submit a PR following [CONTRIBUTING.md](../../../CONTRIBUTING.md)
+
+### Principles to follow
+
+- The adapter **never** changes the method — it adapts the tool to the method
+- The structure of the `.lytos/` folder stays identical whatever the adapter
+- Skills and rules are the same — only the way they are loaded changes
+- The adapter must be testable on a real project
+
+---
+
+*Lytos does not depend on any vendor. If a tool dies tomorrow, only the adapter changes — the method, the skills, the memory, everything else persists.*

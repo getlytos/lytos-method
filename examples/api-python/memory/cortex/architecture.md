@@ -1,21 +1,21 @@
-# Memory — Architecture & Décisions techniques
+# Memory — Architecture & Technical Decisions
 
 ---
 
-### 2026-03-15 — Architecture en couches (routes → services → repositories)
+### 2026-03-15 — Layered architecture (routes → services → repositories)
 
-**Contexte** : Hésitation entre tout mettre dans les routes FastAPI ou séparer en couches.
-**Décision** : Séparation stricte en 3 couches. Les routes ne contiennent que la validation HTTP et la sérialisation. La logique métier est dans les services. L'accès aux données dans les repositories.
-**Conséquence** : Plus de fichiers, mais chaque couche est testable indépendamment. Les services ne connaissent pas FastAPI.
+**Context**: Hesitation between putting everything in the FastAPI routes or separating into layers.
+**Decision**: Strict separation into 3 layers. Routes only contain HTTP validation and serialization. Business logic lives in services. Data access lives in repositories.
+**Consequence**: More files, but each layer is testable independently. Services know nothing about FastAPI.
 
-### 2026-03-15 — SQLAlchemy 2.0 en mode async
+### 2026-03-15 — SQLAlchemy 2.0 in async mode
 
-**Contexte** : SQLAlchemy 1.x en mode sync vs 2.0 async.
-**Décision** : SQLAlchemy 2.0 avec `AsyncSession` et `create_async_engine`.
-**Conséquence** : Compatible avec l'architecture async de FastAPI. Nécessite `asyncpg` comme driver PostgreSQL au lieu de `psycopg2`.
+**Context**: SQLAlchemy 1.x in sync mode vs 2.0 async.
+**Decision**: SQLAlchemy 2.0 with `AsyncSession` and `create_async_engine`.
+**Consequence**: Compatible with FastAPI's async architecture. Requires `asyncpg` as the PostgreSQL driver instead of `psycopg2`.
 
-### 2026-03-16 — PostgreSQL plutôt que SQLite
+### 2026-03-16 — PostgreSQL rather than SQLite
 
-**Contexte** : SQLite suffirait pour le MVP, mais pose des problèmes de concurrence.
-**Décision** : PostgreSQL dès le début, SQLite uniquement pour les tests unitaires.
-**Conséquence** : Docker Compose nécessaire pour le dev local. Les tests utilisent un SQLite in-memory pour la vitesse.
+**Context**: SQLite would be enough for the MVP, but it causes concurrency problems.
+**Decision**: PostgreSQL from the start, SQLite only for unit tests.
+**Consequence**: Docker Compose required for local dev. Tests use an in-memory SQLite for speed.
