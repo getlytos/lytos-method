@@ -72,4 +72,4 @@ pin each `uses:` to a commit SHA (tag kept as a comment), and add a grouped mont
 - [x] Every `uses:` is a 40-character commit SHA followed by a `# vN` comment — verify: auto
 - [ ] `.github/dependabot.yml` covers `github-actions`, monthly and grouped — verify: human
 - [x] `actionlint` reports nothing on the changed workflows — verify: auto
-- [ ] The `Check starter sync` check passes on the pull request — verify: auto
+- [ ] The `Check starter sync` check passes on the pull request — verify: auto *(not triggered: the workflow is path-filtered to LYTOS.md and default-rules.md, which this change does not touch; the same diff was run locally and the starter is in sync)*
