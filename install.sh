@@ -118,8 +118,8 @@ ok "Rules installed"
 
 info "Downloading templates..."
 download "$REPO_RAW/templates/sprint.md" "$LYTOS_DIR/templates/sprint.md"
-download "$REPO_RAW/issue-board/templates/issue-feature.md" "$LYTOS_DIR/issue-board/templates/issue-feature.md"
-download "$REPO_RAW/issue-board/templates/issue-task.md" "$LYTOS_DIR/issue-board/templates/issue-task.md"
+download "$REPO_RAW/templates/issue/issue-feature.md" "$LYTOS_DIR/issue-board/templates/issue-feature.md"
+download "$REPO_RAW/templates/issue/issue-task.md" "$LYTOS_DIR/issue-board/templates/issue-task.md"
 ok "Templates installed"
 
 info "Downloading generate-board script..."

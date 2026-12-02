@@ -17,7 +17,7 @@
 
 ## Checklist
 
-- [ ] Conceptual content is in French
+- [ ] Written in English (a French translation, if any, is under `docs/fr/`)
 - [ ] File and folder names are in English
 - [ ] The format of existing files is respected
 - [ ] No unnecessary jargon — understandable by a non-developer
