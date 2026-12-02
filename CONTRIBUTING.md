@@ -29,7 +29,7 @@ A skill is an operational procedure that an agent can apply immediately. To prop
 2. **Reusable** — useful across multiple projects, not specific to a single context
 3. **Structured** — follows the format of existing skills (title, when to invoke, procedure, checklist)
 4. **Verifiable** — each step produces an observable result. No vague verbs
-5. **In French** — conceptual content is in French, code examples in English
+5. **In English** — everything a stranger can read in this repository is in English. A French translation is welcome under `docs/fr/`, never instead of the English original
 
 ### Writing unambiguous steps
 
@@ -131,7 +131,7 @@ How to verify the contribution works.
 
 ### PR checklist
 
-- [ ] Conceptual content is in French
+- [ ] Written in English (a French translation, if any, is under `docs/fr/`)
 - [ ] File and folder names are in English
 - [ ] The format of existing files is respected
 - [ ] No unnecessary jargon — understandable by a non-developer
@@ -142,9 +142,9 @@ How to verify the contribution works.
 
 ### Language
 
-- **Conceptual and philosophical content** → French
+- **Everything in the repository** → English: skills, rules, docs, code examples and their comments, commit messages, issue text
 - **File names, folders, code** → English
-- **Code examples** → comments can be in French or English, consistent with the example
+- **French translations** → `docs/fr/`, welcome, and never a replacement for the English original
 
 ### Style
 
