@@ -14,11 +14,14 @@ on:
       - 'starter/.lytos/LYTOS.md'
       - 'starter/.lytos/rules/default-rules.md'
 
+permissions:
+  contents: read
+
 jobs:
   check:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
       - name: Check LYTOS.md is in sync
         run: |
