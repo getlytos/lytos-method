@@ -1,13 +1,13 @@
-# Mémoire — Problèmes récurrents & Solutions
+# Memory — Recurring Problems & Solutions
 
-*Charger ce fichier avant de déboguer — le problème a peut-être déjà été résolu.*
+*Load this file before debugging — the problem may have already been solved.*
 
 ---
 
 <!-- Example to adapt or remove:
 
-| Problème | Cause | Solution |
-|----------|-------|----------|
-| Les tests échouent en CI mais passent en local | Variables d'env manquantes dans le pipeline | Ajouter les secrets dans les paramètres CI |
+| Problem | Cause | Solution |
+|---------|-------|----------|
+| Tests fail on CI but pass locally | Missing env variables in pipeline | Add secrets in CI settings |
 
 -->

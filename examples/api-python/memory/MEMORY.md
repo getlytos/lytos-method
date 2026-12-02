@@ -1,29 +1,29 @@
 # Memory — BookShelf API
 
-*Ce fichier est le sommaire de la mémoire du projet. Charger uniquement les sections pertinentes pour la tâche en cours.*
+*This file is the project memory's table of contents. Load only the sections relevant to the current task.*
 
-> **Dernière mise à jour** : 2026-04-10
-> **Nombre d'entrées** : 6
-
----
-
-## Index des sections
-
-| Fichier | Contenu | Charger quand... |
-|---------|---------|------------------|
-| [architecture.md](./cortex/architecture.md) | SQLAlchemy 2.0, structure en couches, choix PostgreSQL | Toute tâche structurante |
-| [backend.md](./cortex/backend.md) | Routes FastAPI, dépendances, middleware | Tâche API / routes / services |
-| [patterns.md](./cortex/patterns.md) | Repository pattern, schémas Pydantic | Code review, nouveau code |
-| [bugs.md](./cortex/bugs.md) | Sérialisation datetime, N+1 SQLAlchemy | Debug, fix |
-| [business.md](./cortex/business.md) | Règles de gestion des collections et readings | Logique métier |
-| [sprints.md](./cortex/sprints.md) | Sprint #01 en cours | Planification |
+> **Last updated**: 2026-04-10
+> **Number of entries**: 6
 
 ---
 
-## Résumé vivant
+## Section index
 
-API REST de gestion de bibliothèque en cours de développement (Sprint #01). Architecture en couches (routes → services → repositories) avec SQLAlchemy 2.0 en mode async. Le CRUD des livres est fonctionnel, les collections et les readings sont en cours.
+| File | Content | Load when... |
+|------|---------|--------------|
+| [architecture.md](./cortex/architecture.md) | SQLAlchemy 2.0, layered structure, PostgreSQL choice | Any structural task |
+| [backend.md](./cortex/backend.md) | FastAPI routes, dependencies, middleware | API / routes / services task |
+| [patterns.md](./cortex/patterns.md) | Repository pattern, Pydantic schemas | Code review, new code |
+| [bugs.md](./cortex/bugs.md) | datetime serialization, SQLAlchemy N+1 | Debug, fix |
+| [business.md](./cortex/business.md) | Business rules for collections and readings | Business logic |
+| [sprints.md](./cortex/sprints.md) | Sprint #01 in progress | Planning |
 
 ---
 
-*Le dossier est la structure. Le fichier est le contenu. Ce sommaire est la carte.*
+## Living summary
+
+REST API for managing a library, under development (Sprint #01). Layered architecture (routes → services → repositories) with SQLAlchemy 2.0 in async mode. Book CRUD works; collections and readings are in progress.
+
+---
+
+*The folder is the structure. The file is the content. This table of contents is the map.*

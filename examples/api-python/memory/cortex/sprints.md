@@ -1,7 +1,7 @@
-# Memory — Historique des sprints
+# Memory — Sprint History
 
 ---
 
-| Sprint | Objectif | Résultat | Apprentissage clé |
-|--------|----------|----------|-------------------|
-| #01 | CRUD livres + collections | En cours | Le repository pattern simplifie énormément les tests |
+| Sprint | Objective | Result | Key learning |
+|--------|-----------|--------|--------------|
+| #01 | Books + collections CRUD | In progress | The repository pattern greatly simplifies testing |

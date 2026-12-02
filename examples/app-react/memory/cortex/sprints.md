@@ -1,7 +1,7 @@
-# Memory — Historique des sprints
+# Memory — Sprint History
 
 ---
 
-| Sprint | Objectif | Résultat | Apprentissage clé |
-|--------|----------|----------|-------------------|
-| #01 | Board Kanban avec drag & drop | En cours | Les optimistic updates via Zustand rendent le drag & drop imperceptiblement rapide |
+| Sprint | Objective | Result | Key learning |
+|--------|-----------|--------|--------------|
+| #01 | Kanban board with drag & drop | In progress | Optimistic updates via Zustand make drag & drop feel instantaneous |

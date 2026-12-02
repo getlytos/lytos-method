@@ -1,15 +1,15 @@
-# Mémoire — Patterns découverts
+# Memory — Discovered Patterns
 
-*Charger ce fichier pour la code review, le refactoring ou l'écriture de nouveau code.*
+*Load this file for code review, refactoring, or writing new code.*
 
 ---
 
 <!-- Example to adapt or remove:
 
-### Nom du pattern
+### Pattern name
 
-**Quoi** : Description en une phrase du pattern.
-**Où** : Fichier(s) où il est appliqué.
-**Pourquoi ça marche** : Ce qui le rend efficace dans ce contexte.
+**What**: One-sentence description of the pattern.
+**Where**: File(s) where it is applied.
+**Why it works**: What makes it effective in this context.
 
 -->

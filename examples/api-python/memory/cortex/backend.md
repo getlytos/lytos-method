@@ -2,21 +2,21 @@
 
 ---
 
-### Fichiers clés
+### Key files
 
-| Fichier | Rôle |
-|---------|------|
-| `app/main.py` | Point d'entrée FastAPI, configuration CORS et middleware |
-| `app/routes/books.py` | Routes CRUD pour les livres |
-| `app/services/book_service.py` | Logique métier des livres |
-| `app/repositories/book_repo.py` | Accès base de données (SQLAlchemy) |
-| `app/models/book.py` | Modèle SQLAlchemy |
-| `app/schemas/book.py` | Schémas Pydantic (validation entrée/sortie) |
+| File | Role |
+|------|------|
+| `app/main.py` | FastAPI entry point, CORS and middleware configuration |
+| `app/routes/books.py` | CRUD routes for books |
+| `app/services/book_service.py` | Business logic for books |
+| `app/repositories/book_repo.py` | Database access (SQLAlchemy) |
+| `app/models/book.py` | SQLAlchemy model |
+| `app/schemas/book.py` | Pydantic schemas (input/output validation) |
 
-### Dépendances
+### Dependencies
 
-- **Python 3.12+** — pour les type hints avancés
-- **FastAPI 0.110+** — framework API
-- **SQLAlchemy 2.0+** — ORM en mode async
-- **Pydantic 2.x** — validation des données
-- **asyncpg** — driver PostgreSQL async
+- **Python 3.12+** — for advanced type hints
+- **FastAPI 0.110+** — API framework
+- **SQLAlchemy 2.0+** — ORM in async mode
+- **Pydantic 2.x** — data validation
+- **asyncpg** — async PostgreSQL driver

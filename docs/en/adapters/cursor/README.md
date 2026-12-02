@@ -1,147 +1,147 @@
 # Adapter — Cursor
 
-*Comment utiliser Lytos avec Cursor IDE. Ce guide explique comment configurer un projet pour que Cursor charge le manifest, la memory, les skills et les rules.*
+*How to use Lytos with Cursor IDE. This guide explains how to configure a project so that Cursor loads the manifest, memory, skills and rules.*
 
 ---
 
-## Prérequis
+## Prerequisites
 
-- Cursor IDE installé
-- Un projet avec Lytos initialisé dans `.lytos/`
+- Cursor IDE installed
+- A project with Lytos initialized in `.lytos/`
 
 ---
 
-## Structure dans le projet
+## Structure in the project
 
 ```
-mon-projet/
-├── .lytos/                    ← Lytos (submodule ou copie)
+my-project/
+├── .lytos/                    ← Lytos (submodule or copy)
 │   ├── manifest.md
 │   ├── sprint.md
 │   ├── skills/
 │   ├── rules/
 │   ├── memory/
 │   │   └── MEMORY.md
-│   └── issue-board/           ← Kanban (dossier = statut)
-├── .cursorrules               ← configuration Cursor
+│   └── issue-board/           ← Kanban (folder = status)
+├── .cursorrules               ← Cursor configuration
 ├── src/
 └── ...
 ```
 
 ---
 
-## Configuration de .cursorrules
+## Configuring .cursorrules
 
-Le fichier `.cursorrules` à la racine du projet est lu par Cursor comme instructions système. C'est l'équivalent du `CLAUDE.md` pour Claude Code.
+The `.cursorrules` file at the project root is read by Cursor as system instructions. It is the equivalent of `CLAUDE.md` for Claude Code.
 
-### Exemple complet
+### Complete example
 
 ```
-# Méthode de travail — Lytos
+# Working method — Lytos
 
-Ce projet utilise Lytos comme méthode de travail humain-IA.
+This project uses Lytos as its human-AI working method.
 
-## Fichiers à lire au démarrage
+## Files to read at startup
 
-Lis ces fichiers dans cet ordre pour prendre le contexte :
+Read these files in this order to get the context:
 
-1. .lytos/manifest.md — la constitution du projet
-2. .lytos/memory/MEMORY.md — le sommaire de la mémoire (pas les sous-fichiers)
-3. .lytos/rules/default-rules.md — les critères qualité
+1. .lytos/manifest.md — the project constitution
+2. .lytos/memory/MEMORY.md — the memory table of contents (not the sub-files)
+3. .lytos/rules/default-rules.md — the quality criteria
 
-## Quand tu travailles sur une tâche
+## When you work on a task
 
-1. Demande quelle issue est en cours
-2. Lis l'issue dans .lytos/issue-board/3-in-progress/
-3. Charge le skill correspondant depuis .lytos/skills/
-4. Applique les rules pendant toute la durée de la tâche
+1. Ask which issue is in progress
+2. Read the issue in .lytos/issue-board/3-in-progress/
+3. Load the matching skill from .lytos/skills/
+4. Apply the rules for the whole duration of the task
 
-## Conventions obligatoires
+## Mandatory conventions
 
-- Fichiers < 300 lignes — si plus, découper
-- PHPDoc/JSDoc sur toute fonction publique
-- Pas de valeurs en dur (magic numbers, couleurs, URLs)
-- Pas de console.log/var_dump en production
-- Commits : type(scope): message
-- Branches : type/ISS-XXXX-slug
+- Files < 300 lines — if longer, split them
+- PHPDoc/JSDoc on every public function
+- No hardcoded values (magic numbers, colors, URLs)
+- No console.log/var_dump in production
+- Commits: type(scope): message
+- Branches: type/ISS-XXXX-slug
 
-## Skills disponibles
+## Available skills
 
-- .lytos/skills/code-review.md — comment faire une code review
-- .lytos/skills/testing.md — comment écrire des tests
-- .lytos/skills/documentation.md — comment documenter
-- .lytos/skills/git-workflow.md — conventions Git
-- .lytos/skills/code-structure.md — structure et nommage
+- .lytos/skills/code-review.md — how to do a code review
+- .lytos/skills/testing.md — how to write tests
+- .lytos/skills/documentation.md — how to document
+- .lytos/skills/git-workflow.md — Git conventions
+- .lytos/skills/code-structure.md — structure and naming
 
-## Après chaque tâche
+## After each task
 
-- Mets à jour le status de l'issue si demandé
-- Propose de mettre à jour .lytos/memory/MEMORY.md si un apprentissage a eu lieu
+- Update the issue status if asked
+- Offer to update .lytos/memory/MEMORY.md if something was learned
 ```
 
 ---
 
-## Utilisation dans Cursor
+## Using it in Cursor
 
-### Chat inline (Cmd+K)
+### Inline chat (Cmd+K)
 
-Pour des modifications rapides, mentionnez le skill dans le prompt :
+For quick edits, mention the skill in the prompt:
 
 ```
-Refactore cette fonction en suivant les règles de .lytos/skills/code-structure.md
+Refactor this function following the rules in .lytos/skills/code-structure.md
 ```
 
 ### Chat panel (Cmd+L)
 
-Pour des tâches plus larges :
+For larger tasks:
 
 ```
-Lis .lytos/issue-board/3-in-progress/ISS-0012-titre.md et implémente 
-la solution proposée en chargeant le skill .lytos/skills/code-structure.md
+Read .lytos/issue-board/3-in-progress/ISS-0012-title.md and implement 
+the proposed solution, loading the skill .lytos/skills/code-structure.md
 ```
 
 ### Composer (Cmd+I)
 
-Pour les modifications multi-fichiers, Composer est idéal avec Lytos :
+For multi-file changes, Composer works well with Lytos:
 
 ```
-En suivant .lytos/skills/testing.md, écris les tests unitaires 
-pour tous les services dans src/services/
+Following .lytos/skills/testing.md, write the unit tests 
+for all the services in src/services/
 ```
 
 ---
 
-## Fichiers référencés avec @
+## Referencing files with @
 
-Cursor permet de référencer des fichiers avec `@`. Utilisez cette fonctionnalité pour charger les fichiers de Lytos :
+Cursor lets you reference files with `@`. Use this feature to load Lytos files:
 
 ```
 @.lytos/manifest.md @.lytos/memory/MEMORY.md
-Avec ce contexte, travaille sur l'issue ISS-0012.
+With this context, work on issue ISS-0012.
 ```
 
 ---
 
-## Différences avec Claude Code
+## Differences with Claude Code
 
 | Aspect | Claude Code | Cursor |
 |--------|-------------|--------|
-| Fichier de config | `CLAUDE.md` | `.cursorrules` |
-| Chargement auto | Au démarrage de session | Comme instructions système |
-| Référencement | Chemins dans le prompt | `@fichier` ou chemins |
-| Sous-agents | Supportés nativement | Via Composer multi-fichiers |
+| Config file | `CLAUDE.md` | `.cursorrules` |
+| Auto-loading | At session start | As system instructions |
+| Referencing | Paths in the prompt | `@file` or paths |
+| Sub-agents | Natively supported | Via multi-file Composer |
 
-La méthode reste identique — seul le mécanisme de chargement change.
-
----
-
-## Bonnes pratiques Cursor
-
-- **Garder `.cursorrules` concis** — Cursor a une limite de contexte sur ce fichier
-- **Utiliser `@` pour charger les fichiers de Lytos** à la demande plutôt que tout mettre dans `.cursorrules`
-- **Composer pour les tâches multi-fichiers** — il gère bien les modifications coordonnées
-- **Chat panel pour la prise de contexte** — plus de place pour le raisonnement
+The method stays identical — only the loading mechanism changes.
 
 ---
 
-*Cet adapter fait le pont entre Cursor et Lytos. La méthode reste la même — seul le chargement est adapté à l'outil.*
+## Cursor best practices
+
+- **Keep `.cursorrules` concise** — Cursor has a context limit on this file
+- **Use `@` to load Lytos files** on demand rather than putting everything in `.cursorrules`
+- **Composer for multi-file tasks** — it handles coordinated changes well
+- **Chat panel for gathering context** — more room for reasoning
+
+---
+
+*This adapter bridges Cursor and Lytos. The method stays the same — only the loading is adapted to the tool.*

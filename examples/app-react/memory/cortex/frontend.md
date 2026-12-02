@@ -2,21 +2,21 @@
 
 ---
 
-### Fichiers clés
+### Key files
 
-| Fichier | Rôle |
-|---------|------|
-| `src/app/layout.tsx` | Layout racine, providers |
-| `src/app/board/[id]/page.tsx` | Page d'un board (Server Component) |
-| `src/components/board/Board.tsx` | Composant board client (drag & drop) |
-| `src/components/card/Card.tsx` | Composant carte individuelle |
-| `src/components/column/Column.tsx` | Composant colonne du Kanban |
-| `src/stores/board-store.ts` | Store Zustand pour l'état du board |
-| `src/hooks/use-drag.ts` | Hook custom pour le drag & drop |
+| File | Role |
+|------|------|
+| `src/app/layout.tsx` | Root layout, providers |
+| `src/app/board/[id]/page.tsx` | Board page (Server Component) |
+| `src/components/board/Board.tsx` | Client board component (drag & drop) |
+| `src/components/card/Card.tsx` | Individual card component |
+| `src/components/column/Column.tsx` | Kanban column component |
+| `src/stores/board-store.ts` | Zustand store for the board state |
+| `src/hooks/use-drag.ts` | Custom hook for drag & drop |
 
-### Dépendances frontend
+### Frontend dependencies
 
-- **@dnd-kit/core** — drag & drop accessible et performant
-- **clsx + tailwind-merge** — gestion conditionnelle des classes CSS
+- **@dnd-kit/core** — accessible, performant drag & drop
+- **clsx + tailwind-merge** — conditional handling of CSS classes
 - **zustand** — state management
-- **lucide-react** — icônes
+- **lucide-react** — icons

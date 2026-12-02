@@ -1,17 +1,17 @@
-# Mémoire — Frontend
+# Memory — Frontend
 
-*Charger ce fichier pour toute tâche frontend : UI, composants, styles.*
+*Load this file for any frontend task: UI, components, styles.*
 
 ---
 
 <!-- Example to adapt or remove:
 
-### Fichiers clés
+### Key files
 
-| Fichier | Rôle |
-|---------|------|
-| `src/App.tsx` | Composant racine |
-| `src/components/` | Composants réutilisables |
-| `src/hooks/` | Hooks personnalisés |
+| File | Role |
+|------|------|
+| `src/App.tsx` | Root component |
+| `src/components/` | Reusable components |
+| `src/hooks/` | Custom hooks |
 
 -->

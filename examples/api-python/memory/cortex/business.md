@@ -1,21 +1,21 @@
-# Memory — Contexte métier
+# Memory — Business Context
 
 ---
 
-### Un livre peut être dans plusieurs collections
+### A book can be in several collections
 
-**Règle** : Relation many-to-many entre Book et Collection.
-**Pourquoi** : Un même livre peut être "Science-fiction" ET "À lire cet été".
-**Impact code** : Table d'association `book_collection` en base.
+**Rule**: Many-to-many relationship between Book and Collection.
+**Why**: The same book can be "Science fiction" AND "To read this summer".
+**Code impact**: `book_collection` association table in the database.
 
-### Un reading est lié à un seul livre
+### A reading is linked to a single book
 
-**Règle** : Relation one-to-many. Un livre peut avoir plusieurs readings (relecture).
-**Pourquoi** : On peut relire un livre et avoir des notes différentes à chaque lecture.
-**Impact code** : `book_id` comme foreign key dans la table `reading`.
+**Rule**: One-to-many relationship. A book can have several readings (re-reads).
+**Why**: You can re-read a book and have different notes each time.
+**Code impact**: `book_id` as a foreign key in the `reading` table.
 
-### La note est optionnelle
+### The rating is optional
 
-**Règle** : Un reading peut exister sans note (0-5 étoiles). La note est ajoutée après la lecture.
-**Pourquoi** : L'utilisateur peut marquer un livre comme "en cours" avant de le noter.
-**Impact code** : `rating` est nullable dans le modèle et le schéma.
+**Rule**: A reading can exist without a rating (0-5 stars). The rating is added after reading.
+**Why**: The user can mark a book as "in progress" before rating it.
+**Code impact**: `rating` is nullable in the model and the schema.

@@ -1,29 +1,29 @@
 # Adapter — Claude Code
 
-*Comment utiliser Lytos avec Claude Code. Ce guide explique comment configurer un projet pour que Claude Code charge automatiquement le manifest, la memory, les skills et les rules.*
+*How to use Lytos with Claude Code. This guide explains how to configure a project so that Claude Code automatically loads the manifest, memory, skills and rules.*
 
 ---
 
-## Prérequis
+## Prerequisites
 
-- Claude Code installé (CLI ou extension IDE)
-- Un projet avec Lytos initialisé dans `.lytos/`
+- Claude Code installed (CLI or IDE extension)
+- A project with Lytos initialized in `.lytos/`
 
 ---
 
-## Structure dans le projet
+## Structure in the project
 
 ```
-mon-projet/
-├── .lytos/                    ← Lytos (submodule ou copie)
-│   ├── manifest.md            ← rempli par l'humain
-│   ├── sprint.md              ← sprint en cours
-│   ├── skills/                ← procédures
-│   ├── rules/                 ← critères qualité
+my-project/
+├── .lytos/                    ← Lytos (submodule or copy)
+│   ├── manifest.md            ← filled in by the human
+│   ├── sprint.md              ← current sprint
+│   ├── skills/                ← procedures
+│   ├── rules/                 ← quality criteria
 │   ├── memory/
-│   │   ├── MEMORY.md          ← sommaire (lu à chaque session)
-│   │   └── cortex/            ← zones spécialisées (à la demande)
-│   └── issue-board/           ← issues Kanban (dossier = statut)
+│   │   ├── MEMORY.md          ← table of contents (read every session)
+│   │   └── cortex/            ← specialized areas (on demand)
+│   └── issue-board/           ← Kanban issues (folder = status)
 │       ├── BOARD.md
 │       ├── 0-icebox/
 │       ├── 1-backlog/
@@ -31,139 +31,139 @@ mon-projet/
 │       ├── 3-in-progress/
 │       ├── 4-review/
 │       └── 5-done/
-├── CLAUDE.md                  ← configuration Claude Code
+├── CLAUDE.md                  ← Claude Code configuration
 ├── src/
 └── ...
 ```
 
 ---
 
-## Configuration de CLAUDE.md
+## Configuring CLAUDE.md
 
-Le fichier `CLAUDE.md` à la racine du projet est lu automatiquement par Claude Code au démarrage de chaque session. C'est le point d'entrée de l'adapter.
+The `CLAUDE.md` file at the project root is read automatically by Claude Code at the start of every session. It is the entry point of the adapter.
 
-### Exemple complet
+### Complete example
 
 ```markdown
 # CLAUDE.md
 
 ## Lytos
 
-Ce projet utilise Lytos comme méthode de travail humain-IA.
+This project uses Lytos as its human-AI working method.
 
-Au démarrage de chaque session, lis ces fichiers dans cet ordre :
+At the start of every session, read these files in this order:
 
-1. `.lytos/manifest.md` — la constitution du projet
-2. `.lytos/memory/MEMORY.md` — le sommaire de la mémoire (pas les sous-fichiers)
-3. `.lytos/rules/default-rules.md` — les critères qualité par défaut
-4. `.lytos/sprint.md` — le sprint en cours (si existant)
+1. `.lytos/manifest.md` — the project constitution
+2. `.lytos/memory/MEMORY.md` — the memory table of contents (not the sub-files)
+3. `.lytos/rules/default-rules.md` — the default quality criteria
+4. `.lytos/sprint.md` — the current sprint (if it exists)
 
-## Comment travailler
+## How to work
 
-### Avant chaque tâche
+### Before each task
 
-1. Lis l'issue assignée dans `.lytos/issue-board/3-in-progress/`
-2. Charge le skill correspondant depuis `.lytos/skills/`
-3. Applique les rules pendant toute la durée de la tâche
+1. Read the assigned issue in `.lytos/issue-board/3-in-progress/`
+2. Load the matching skill from `.lytos/skills/`
+3. Apply the rules for the whole duration of the task
 
-### Après chaque tâche
+### After each task
 
-1. Mets à jour le status de l'issue
-2. Si un apprentissage significatif a eu lieu, ajoute-le à `.lytos/memory/MEMORY.md`
+1. Update the issue status
+2. If something significant was learned, add it to `.lytos/memory/MEMORY.md`
 
 ### Conventions
 
-- Commits : `type(scope): message` (voir `.lytos/skills/git-workflow.md`)
-- Branches : `type/ISS-XXXX-slug` (voir `.lytos/skills/git-workflow.md`)
-- Fichiers < 300 lignes (voir `.lytos/rules/default-rules.md`)
-- PHPDoc/JSDoc sur toute fonction publique
+- Commits: `type(scope): message` (see `.lytos/skills/git-workflow.md`)
+- Branches: `type/ISS-XXXX-slug` (see `.lytos/skills/git-workflow.md`)
+- Files < 300 lines (see `.lytos/rules/default-rules.md`)
+- PHPDoc/JSDoc on every public function
 
-## Skills disponibles
+## Available skills
 
-| Skill | Fichier | Usage |
-|-------|---------|-------|
-| Code Review | `.lytos/skills/code-review.md` | Revue de code complète |
-| Testing | `.lytos/skills/testing.md` | Écriture de tests unitaires et E2E |
-| Documentation | `.lytos/skills/documentation.md` | Documentation du code et memory |
-| Git Workflow | `.lytos/skills/git-workflow.md` | Conventions Git |
-| Code Structure | `.lytos/skills/code-structure.md` | Structure et nommage |
+| Skill | File | Usage |
+|-------|------|-------|
+| Code Review | `.lytos/skills/code-review.md` | Full code review |
+| Testing | `.lytos/skills/testing.md` | Writing unit and E2E tests |
+| Documentation | `.lytos/skills/documentation.md` | Code and memory documentation |
+| Git Workflow | `.lytos/skills/git-workflow.md` | Git conventions |
+| Code Structure | `.lytos/skills/code-structure.md` | Structure and naming |
 ```
 
 ---
 
-## Invoquer un skill explicitement
+## Invoking a skill explicitly
 
-Pour demander à Claude Code d'appliquer un skill spécifique, il suffit de le mentionner dans le prompt :
-
-```
-Fais une code review de src/services/auth.js en suivant le skill .lytos/skills/code-review.md
-```
+To ask Claude Code to apply a specific skill, just mention it in the prompt:
 
 ```
-Écris les tests pour le module panier en suivant .lytos/skills/testing.md
+Do a code review of src/services/auth.js following the skill .lytos/skills/code-review.md
 ```
 
 ```
-Crée l'issue ISS-0015 en suivant le format .lytos/templates/issue/issue-feature.md
+Write the tests for the cart module following .lytos/skills/testing.md
 ```
 
-Claude Code lira le fichier et appliquera la procédure.
+```
+Create issue ISS-0015 following the format .lytos/templates/issue/issue-feature.md
+```
+
+Claude Code will read the file and apply the procedure.
 
 ---
 
-## Sous-agents — approche skill-first
+## Sub-agents — the skill-first approach
 
-Si vous utilisez les sous-agents Claude Code, structurez-les par skill, pas par persona :
+If you use Claude Code sub-agents, structure them by skill, not by persona:
 
 ```
-# ❌ Mauvais — persona-first
-"Tu es un expert en tests, ton rôle est de..."
+# ❌ Bad — persona-first
+"You are a testing expert, your role is to..."
 
-# ✅ Bon — skill-first
-"Charge le skill .lytos/skills/testing.md et applique-le sur le module src/services/panier.js"
+# ✅ Good — skill-first
+"Load the skill .lytos/skills/testing.md and apply it to the module src/services/cart.js"
 ```
 
-L'agent n'a pas besoin d'identité. Il a besoin d'une procédure.
+The agent does not need an identity. It needs a procedure.
 
 ---
 
-## Workflow type avec Claude Code
+## Typical workflow with Claude Code
 
-### 1. Début de session
-
-```
-> Lis .lytos/manifest.md et .lytos/memory/MEMORY.md pour prendre le contexte du projet.
-```
-
-### 2. Travail sur une issue
+### 1. Start of session
 
 ```
-> L'issue du jour est ISS-0012. Lis l'issue dans .lytos/issue-board/3-in-progress/
-> et charge le skill correspondant.
+> Read .lytos/manifest.md and .lytos/memory/MEMORY.md to get the project context.
+```
+
+### 2. Working on an issue
+
+```
+> Today's issue is ISS-0012. Read the issue in .lytos/issue-board/3-in-progress/
+> and load the matching skill.
 ```
 
 ### 3. Code review
 
 ```
-> Fais une code review des fichiers modifiés en suivant .lytos/skills/code-review.md
+> Do a code review of the modified files following .lytos/skills/code-review.md
 ```
 
-### 4. Fin de session
+### 4. End of session
 
 ```
-> Mets à jour .lytos/memory/MEMORY.md avec ce qu'on a appris aujourd'hui.
-> Déplace l'issue ISS-0012 vers 5-done/ et mets à jour le BOARD.md.
+> Update .lytos/memory/MEMORY.md with what we learned today.
+> Move issue ISS-0012 to 5-done/ and update BOARD.md.
 ```
 
 ---
 
-## Bonnes pratiques
+## Best practices
 
-- **Garder le CLAUDE.md concis** — il est lu à chaque session, pas besoin de tout répéter
-- **Pointer vers les fichiers de Lytos** plutôt que copier leur contenu dans CLAUDE.md
-- **Mettre à jour la memory régulièrement** — c'est ce qui rend le système plus intelligent avec le temps
-- **Utiliser les issues** — une tâche sans issue est une tâche sans périmètre
+- **Keep CLAUDE.md concise** — it is read every session, no need to repeat everything
+- **Point to Lytos files** rather than copying their content into CLAUDE.md
+- **Update the memory regularly** — it is what makes the system smarter over time
+- **Use issues** — a task without an issue is a task without a scope
 
 ---
 
-*Cet adapter fait le pont entre Claude Code et Lytos. La méthode reste la même — seul le chargement est adapté à l'outil.*
+*This adapter bridges Claude Code and Lytos. The method stays the same — only the loading is adapted to the tool.*

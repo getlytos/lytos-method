@@ -1,28 +1,28 @@
-## Contexte
+## Context
 
-*Pourquoi cette PR existe. Lien vers l'issue si applicable.*
+*Why this PR exists. Link to the issue if applicable.*
 
-## Changements
+## Changes
 
 - 
 
-## Type de contribution
+## Type of contribution
 
-- [ ] Nouveau skill
-- [ ] Nouvel adapter
-- [ ] Amélioration d'un fichier existant
-- [ ] Nouvel exemple
+- [ ] New skill
+- [ ] New adapter
+- [ ] Improvement to an existing file
+- [ ] New example
 - [ ] Documentation
-- [ ] Autre : ...
+- [ ] Other: ...
 
 ## Checklist
 
-- [ ] Le contenu conceptuel est en français
-- [ ] Les noms de fichiers et dossiers sont en anglais
-- [ ] Le format des fichiers existants est respecté
-- [ ] Pas de jargon inutile — compréhensible par un non-développeur
+- [ ] Conceptual content is in French
+- [ ] File and folder names are in English
+- [ ] The format of existing files is respected
+- [ ] No unnecessary jargon — understandable by a non-developer
 - [ ] I have read [CONTRIBUTING.md](../CONTRIBUTING.md)
 
 ## Tests
 
-*Comment vérifier que cette contribution fonctionne correctement ?*
+*How can we verify that this contribution works correctly?*

@@ -1,15 +1,15 @@
-# Mémoire — Contexte métier
+# Memory — Business Context
 
-*Charger ce fichier pour toute tâche impliquant de la logique métier ou de l'UX.*
+*Load this file for any task involving business logic or UX.*
 
 ---
 
 <!-- Example to adapt or remove:
 
-### Nom du concept métier
+### Business concept name
 
-**Règle** : Ce que le métier exige.
-**Pourquoi** : La raison métier (pas technique).
-**Impact code** : Ce que ça signifie concrètement dans le code.
+**Rule**: What the business requires.
+**Why**: The business reason (not technical).
+**Code impact**: What this means concretely in the code.
 
 -->

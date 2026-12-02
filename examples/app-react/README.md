@@ -1,14 +1,14 @@
-# Exemple — App React (Next.js)
+# Example — React App (Next.js)
 
-*Cet exemple montre comment utiliser Lytos sur un projet frontend React/Next.js. Tous les fichiers `.lytos/` sont remplis avec des données réalistes.*
+*This example shows how to use Lytos on a React/Next.js frontend project. All the `.lytos/` files are filled in with realistic data.*
 
 ---
 
-## Le projet fictif
+## The fictional project
 
-**TaskFlow** — une application web de gestion de tâches en équipe. Interface moderne avec drag & drop, filtres et vue Kanban.
+**TaskFlow** — a web application for team task management. Modern interface with drag & drop, filters and a Kanban view.
 
-Stack : TypeScript, Next.js 14 (App Router), Tailwind CSS, Zustand, Vitest, Playwright.
+Stack: TypeScript, Next.js 14 (App Router), Tailwind CSS, Zustand, Vitest, Playwright.
 
 ---
 
@@ -37,13 +37,13 @@ taskflow/
 
 ---
 
-## Comment reproduire sur votre projet
+## How to reproduce this on your project
 
 ```bash
-cd votre-projet/
+cd your-project/
 git submodule add https://github.com/getlytos/lytos-method .lytos
 cp .lytos/templates/manifest.md .lytos/manifest.md
-# Remplir le manifest, initialiser la memory, c'est parti
+# Fill in the manifest, initialize the memory, and you're off
 ```
 
 See [QUICKSTART.md](../../docs/en/QUICKSTART.md) for the full guide.

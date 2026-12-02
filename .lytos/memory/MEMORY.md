@@ -1,30 +1,30 @@
-# Mémoire — lytos-method
+# Memory — lytos-method
 
-*Ce fichier est la table des matières de la mémoire du projet. Ne pas tout lire — charger uniquement ce qui est pertinent pour la tâche en cours.*
+*This file is the project memory's table of contents. Do not read everything — load only what is relevant to the current task.*
 
-> **Dernière mise à jour** : 2026-04-19
-> **Nombre d'entrées** : 0
-
----
-
-## Index des sections
-
-| Fichier | Contenu | Charger quand... |
-|---------|---------|-----------------|
-| [architecture.md](./cortex/architecture.md) | Décisions architecturales, choix techniques | Toute tâche structurelle |
-| [backend.md](./cortex/backend.md) | Patterns et pièges côté serveur | Tâche backend |
-| [frontend.md](./cortex/frontend.md) | Patterns et pièges côté client | Tâche frontend |
-| [patterns.md](./cortex/patterns.md) | Patterns de code récurrents | Code review, nouveau code |
-| [bugs.md](./cortex/bugs.md) | Problèmes récurrents et solutions | Debug, correction |
-| [business.md](./cortex/business.md) | Contexte métier, vocabulaire | Logique métier, UX |
-| [sprints.md](./cortex/sprints.md) | Historique des sprints | Planification |
+> **Last updated**: 2026-04-19
+> **Number of entries**: 0
 
 ---
 
-## Résumé vivant
+## Section index
 
-*3-5 lignes. L'état actuel du projet en un coup d'œil.*
+| File | Content | Load when... |
+|------|---------|--------------|
+| [architecture.md](./cortex/architecture.md) | Architectural decisions, technical choices | Any structural task |
+| [backend.md](./cortex/backend.md) | Server-side patterns and pitfalls | Backend task |
+| [frontend.md](./cortex/frontend.md) | Client-side patterns and pitfalls | Frontend task |
+| [patterns.md](./cortex/patterns.md) | Recurring code patterns | Code review, new code |
+| [bugs.md](./cortex/bugs.md) | Recurring problems and solutions | Debug, fix |
+| [business.md](./cortex/business.md) | Business context, vocabulary | Business logic, UX |
+| [sprints.md](./cortex/sprints.md) | Sprint history | Planning |
 
 ---
 
-*Le dossier est la structure. Le fichier est le contenu. Cette table des matières est la carte.*
+## Living summary
+
+*3-5 lines. The current state of the project at a glance.*
+
+---
+
+*The folder is the structure. The file is the content. This table of contents is the map.*

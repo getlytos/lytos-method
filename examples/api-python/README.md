@@ -1,14 +1,14 @@
-# Exemple — API Python (FastAPI)
+# Example — Python API (FastAPI)
 
-*Cet exemple montre comment utiliser Lytos sur un projet d'API REST Python. Tous les fichiers `.lytos/` sont remplis avec des données réalistes.*
+*This example shows how to use Lytos on a Python REST API project. All the `.lytos/` files are filled in with realistic data.*
 
 ---
 
-## Le projet fictif
+## The fictional project
 
-**BookShelf API** — une API REST de gestion de bibliothèque personnelle. Les utilisateurs peuvent ajouter, organiser et noter leurs livres.
+**BookShelf API** — a REST API for managing a personal library. Users can add, organize and rate their books.
 
-Stack : Python 3.12, FastAPI, SQLAlchemy, PostgreSQL, Pytest.
+Stack: Python 3.12, FastAPI, SQLAlchemy, PostgreSQL, Pytest.
 
 ---
 
@@ -17,15 +17,15 @@ Stack : Python 3.12, FastAPI, SQLAlchemy, PostgreSQL, Pytest.
 ```
 bookshelf-api/
 ├── .lytos/
-│   ├── manifest.md              ← constitution du projet
-│   ├── sprint.md                ← sprint en cours
+│   ├── manifest.md              ← project constitution
+│   ├── sprint.md                ← current sprint
 │   ├── memory/
-│   │   ├── MEMORY.md            ← sommaire de la mémoire
-│   │   └── cortex/              ← zones spécialisées
+│   │   ├── MEMORY.md            ← memory table of contents
+│   │   └── cortex/              ← specialized areas
 │   ├── rules/
-│   │   └── bookshelf-rules.md   ← rules spécifiques au projet
+│   │   └── bookshelf-rules.md   ← project-specific rules
 │   └── issue-board/
-│       └── BOARD.md             ← board Kanban
+│       └── BOARD.md             ← Kanban board
 ├── app/
 │   ├── main.py
 │   ├── models/
@@ -38,13 +38,13 @@ bookshelf-api/
 
 ---
 
-## Comment reproduire sur votre projet
+## How to reproduce this on your project
 
 ```bash
-cd votre-projet/
+cd your-project/
 git submodule add https://github.com/getlytos/lytos-method .lytos
 cp .lytos/templates/manifest.md .lytos/manifest.md
-# Remplir le manifest, initialiser la memory, c'est parti
+# Fill in the manifest, initialize the memory, and you're off
 ```
 
 See [QUICKSTART.md](../../docs/en/QUICKSTART.md) for the full guide.

@@ -1,36 +1,36 @@
 ---
 name: Skill Request
-about: Proposer un nouveau skill pour Lytos
+about: Propose a new skill for Lytos
 title: "[skill] "
 labels: skill-request
 assignees: ''
 ---
 
-## Nom du skill
+## Skill name
 
-*Le nom proposé pour ce skill (en anglais).*
+*The proposed name for this skill (in English).*
 
-## Objectif
+## Goal
 
-*Que permet ce skill ? Quel cas d'usage couvre-t-il ?*
+*What does this skill enable? What use case does it cover?*
 
-## Quand l'invoquer
+## When to invoke it
 
-*Dans quelles situations un agent devrait charger ce skill ?*
+*In which situations should an agent load this skill?*
 
-## Contenu attendu
+## Expected content
 
-*Les grandes sections que ce skill devrait couvrir. Pas besoin d'écrire le skill complet — juste les points principaux.*
+*The main sections this skill should cover. No need to write the whole skill — just the main points.*
 
 - [ ] ...
 - [ ] ...
 - [ ] ...
 
-## Projets concernés
+## Relevant projects
 
-*Sur quel type de projet ce skill serait utile ? (Web, mobile, API, CLI, etc.)*
+*On what type of project would this skill be useful? (Web, mobile, API, CLI, etc.)*
 
-## Prêt à contribuer ?
+## Ready to contribute?
 
-- [ ] Je suis prêt·e à écrire ce skill et soumettre une PR
-- [ ] Je propose l'idée mais je n'ai pas le temps de l'écrire
+- [ ] I am ready to write this skill and submit a PR
+- [ ] I am proposing the idea but don't have time to write it
