@@ -104,9 +104,9 @@ lyt init
 
 `lyt init` détecte la stack, pose quelques questions, et génère la structure `.lytos/` complète. Fonctionne avec n'importe quel langage, n'importe quel outil IA.
 
-### Option 2 — Template starter (sans terminal)
+### Option 2 — Dossier starter (sans terminal)
 
-Utiliser le [template starter](https://github.com/getlytos/starter) → cliquer **"Use this template"** sur GitHub → ouvrir dans Claude Code ou Codex → dire **"Aide-moi à configurer Lytos."**
+Télécharger ce dépôt (**Code → Download ZIP** sur GitHub) et copier le contenu de son dossier [`starter/`](../../starter/) (`.lytos/`, `CLAUDE.md`) dans votre projet → ouvrir le projet dans Claude Code ou Codex → dire **"Aide-moi à configurer Lytos."** Dans le Finder de macOS, `.lytos/` est masqué : **Cmd+Maj+.** l'affiche.
 
 ### Option 3 — Installation manuelle
 
