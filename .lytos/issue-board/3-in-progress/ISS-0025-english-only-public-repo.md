@@ -8,13 +8,17 @@ complexity: standard
 domain: [docs, installer, starter]
 skill: documentation
 skills_aux: []
-status: 4-review
+status: 3-in-progress
 depends: []
 created: 2026-12-02
 schema_version: 2
 assignee: fredericgalline
-updated: 2026-12-02
+updated: 2026-12-03
 started_at: 2026-12-02
+ai_reviewer:
+  model: gpt-6.1-terra
+  session: "codex:01a23c43-e527-7611-9038-25aaab437e4f"
+  prompt_ref: skills/code-review/SKILL.md
 ---
 # ISS-0025 — Make the public repo English-only and add SECURITY.md and CODE_OF_CONDUCT.md
 
@@ -93,3 +97,26 @@ Left on purpose, flagged for the maintainer (all outside this issue's scope):
   the starter-sync check and was not touched.
 - `.lytos/config.yml` still has `language: fr`.
 - Some issue-board filenames keep French slugs (`ISS-0003-definir-rules-projet.md`, ...).
+
+## Audit — 2026-12-03
+
+**Verdict:** NO_GO
+
+### Checks
+- [x] Tests pass — installer file sets matched the original for four tool options using a local download stub; shell syntax and Python parsing passed.
+- [x] Machine-verifiable DoD items (`verify: auto`) complete
+- [ ] Rules respected (file/fn size, params, coverage as defined in default-rules.md)
+- [x] Documentation aligned
+
+### Notes
+This audit applies to the current working tree opened for review, at HEAD `3d4ed98`; the issue declares no implementation branch. The existing change to `.lytos/issue-board/BOARD.md` was left untouched.
+
+[WARNING] `.lytos/issue-board/4-review/ISS-0025-english-only-public-repo.md:44`  
+The implementation spans 49 files and approximately 2,486 added and deleted lines in one PR. The review skill requires changes over 400 meaningful lines to be split into logical, reviewable PRs; no justification for keeping this one together is recorded.
+
+The French adapter originals match their pre-change counterparts apart from the specified link correction. The board scripts are identical and retain the original program structure apart from strings; the documentation examples and starter-sync files match. A local relative-link check found no missing targets among 30 links. No project test suite was found, and the supplied PR evidence contains no CI check results.
+
+The two human-verification items remain open: translation quality and the security-policy wording against the repository’s reporting settings. They are not defects.
+
+### To fix before next review
+- [ ] Split the oversized delivery into logical, reviewable changes, or record an explicit justification for the exception to the review-size rule.
