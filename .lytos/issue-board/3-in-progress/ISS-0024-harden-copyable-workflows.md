@@ -8,13 +8,17 @@ complexity: standard
 domain: [ci, security, starter]
 skill: security
 skills_aux: []
-status: 4-review
+status: 3-in-progress
 depends: []
 created: 2026-12-02
 schema_version: 2
 assignee: fredericgalline
-updated: 2026-12-02
+updated: 2026-12-03
 started_at: 2026-12-02
+ai_reviewer:
+  model: gpt-6.1-terra
+  session: "codex:01a23c43-40c7-7762-9cfd-b156fac85f4d"
+  prompt_ref: skills/code-review/SKILL.md
 ---
 # ISS-0024 — Harden the workflows users copy into their own repos
 
@@ -73,3 +77,28 @@ pin each `uses:` to a commit SHA (tag kept as a comment), and add a grouped mont
 - [ ] `.github/dependabot.yml` covers `github-actions`, monthly and grouped — verify: human
 - [x] `actionlint` reports nothing on the changed workflows — verify: auto
 - [ ] The `Check starter sync` check passes on the pull request — verify: auto *(not triggered: the workflow is path-filtered to LYTOS.md and default-rules.md, which this change does not touch; the same diff was run locally and the starter is in sync)*
+
+## Audit — 2026-12-03
+
+**Verdict:** NO_GO
+
+### Checks
+- [ ] Tests pass (no automated regression test was found)
+- [ ] Machine-verifiable DoD items (`verify: auto`) complete
+- [ ] Rules respected (file/fn size, params, coverage as defined in default-rules.md)
+- [x] Documentation aligned
+
+### Notes
+This audit applies to the current working tree opened at HEAD `3d4ed98de7a589dbef2b1de27baec9cb357ea8e5`, not to a declared implementation branch. The existing working-tree changes were left untouched.
+
+[WARNING] `.lytos/issue-board/4-review/ISS-0024-harden-copyable-workflows.md:75`  
+The required PR check has no passing result. The supplied evidence shows an empty check rollup for PR #5; the path filter in `.github/workflows/check-starter-sync.yml:3` explains why it did not run. Both comparisons pass locally, but that does not establish the specified PR check.
+
+[WARNING] `.github/workflows/init-lytos.yml:61`  
+The fix has a reported manual payload replay, but no automated regression test was found. The project rules require a test that proves a fixed bug does not return.
+
+`actionlint` passed on all three workflows. The workflow permissions, action pin format, and absence of expressions inside `run:` blocks were verified in the current tree. The two human-marked items remain for the accountable human; their unchecked state is not a defect.
+
+### To fix before next review
+- [ ] Obtain a passing `Check starter sync` result on the relevant pull request, or have the accountable human explicitly revise the required gate through the project’s issue process.
+- [ ] Add and run an automated regression test for the workflow’s handling of a shell-injection payload.
