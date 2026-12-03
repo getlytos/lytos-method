@@ -8,13 +8,17 @@ complexity: light
 domain: [install, docs]
 skill: documentation
 skills_aux: []
-status: 4-review
+status: 3-in-progress
 depends: [ISS-0025]
 created: 2026-12-02
 schema_version: 2
 assignee: fredericgalline
-updated: 2026-12-02
+updated: 2026-12-03
 started_at: 2026-12-02
+ai_reviewer:
+  model: gpt-6.1-terra
+  session: "codex:01a23c45-1f6b-7192-aa6a-88777f41163d"
+  prompt_ref: skills/code-review/SKILL.md
 ---
 # ISS-0026 — Fix the installer that stops at "Downloading templates", and the contribution rule that asks for French
 
@@ -66,3 +70,28 @@ so the contribution guide asks contributors to break it.
 - [x] A real run of `install.sh` in an empty directory completes and creates the issue templates under `.lytos/issue-board/templates/` — verify: auto
 - [x] No file of the repository outside `docs/fr/` tells contributors to write in French — verify: auto
 - [ ] The wording of the new language rule is right — verify: human
+
+## Audit — 2026-12-03
+
+**Verdict:** NO_GO
+
+### Checks
+- [ ] Tests pass: shell syntax and two local installer runs passed, but no regression test for the fix was found.
+- [ ] Machine-verifiable DoD items (`verify: auto`) complete
+- [ ] Rules respected (file/fn size, params, coverage as defined in default-rules.md)
+- [x] Documentation aligned
+
+### Notes
+The findings apply to the current working tree at HEAD `3d4ed98`, not to a declared implementation branch; the issue declares none.
+
+The corrected paths in `install.sh:121` and `install.sh:122` exist in the current tree. `bash -n` passed, and runs in empty directories using local files in place of network downloads produced the two templates: 30 files with `--tool none` and 31 with `--tool claude`.
+
+The commit message reports a successful network run and 14 HTTP 200 responses, but the supplied evidence does not contain their output, and network access was unavailable for this audit. Those two required gates therefore remain unproven. The language search found no remaining instruction to this repository’s contributors to write in French; the git-workflow skill describes other projects’ conventions.
+
+[WARNING] `install.sh:121`: The fix has no committed regression test, although the project rules require a test for every fix. The pre-existing `install.sh` is 513 lines, above the 300-line rule; restructuring it is explicitly outside this issue’s scope.
+
+The human judgment on the wording of the new language rule also remains open.
+
+### To fix before next review
+- [ ] Provide verifiable results for every download URL on `main` and a real network run in an empty directory that creates both issue templates.
+- [ ] Add a regression test that fails if the installer uses the incorrect issue-template source paths.
